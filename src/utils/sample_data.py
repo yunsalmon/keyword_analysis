@@ -30,16 +30,16 @@ def get_trending_keywords() -> pd.DataFrame:
 def get_price_gap_data() -> pd.DataFrame:
     """JP vs KR price gap analysis."""
     data = [
-        {"card": "ナンジャモ SAR", "title": "ポケモンカード", "jp_price": 85000, "kr_price": 120000, "gap_pct": 41.2, "volume_jp": 312, "risk": "중간"},
-        {"card": "ボーマンダex SAR", "title": "ポケモンカード", "jp_price": 42000, "kr_price": 65000, "gap_pct": 54.8, "volume_jp": 287, "risk": "낮음"},
-        {"card": "ブラッキーVMAX SA", "title": "ポケモンカード", "jp_price": 280000, "kr_price": 380000, "gap_pct": 35.7, "volume_jp": 44, "risk": "높음"},
-        {"card": "レックウザVMAX SA", "title": "ポケモンカード", "jp_price": 300000, "kr_price": 390000, "gap_pct": 30.0, "volume_jp": 38, "risk": "높음"},
-        {"card": "ルフィ SP", "title": "ワンピースカード", "jp_price": 28000, "kr_price": 48000, "gap_pct": 71.4, "volume_jp": 521, "risk": "낮음"},
-        {"card": "ブラックノア SP", "title": "ワンピースカード", "jp_price": 15000, "kr_price": 24000, "gap_pct": 60.0, "volume_jp": 438, "risk": "낮음"},
-        {"card": "イオナ SAR", "title": "ポケモンカード", "jp_price": 52000, "kr_price": 72000, "gap_pct": 38.5, "volume_jp": 198, "risk": "중간"},
-        {"card": "イーブイヒーローズ BOX", "title": "ポケモンカード", "jp_price": 70000, "kr_price": 95000, "gap_pct": 35.7, "volume_jp": 156, "risk": "중간"},
-        {"card": "ピカチュウ プロモ", "title": "ポケモンカード", "jp_price": 12000, "kr_price": 22000, "gap_pct": 83.3, "volume_jp": 89, "risk": "낮음"},
-        {"card": "ブルーアイズ レリーフ", "title": "遊戯王", "jp_price": 35000, "kr_price": 42000, "gap_pct": 20.0, "volume_jp": 312, "risk": "낮음"},
+        {"card": "ナンジャモ SAR", "title": "ポケモンカード", "jp_price": 85000, "kr_price": 120000, "gap_pct": 41.2, "volume_jp": 312, "risk": "medium"},
+        {"card": "ボーマンダex SAR", "title": "ポケモンカード", "jp_price": 42000, "kr_price": 65000, "gap_pct": 54.8, "volume_jp": 287, "risk": "low"},
+        {"card": "ブラッキーVMAX SA", "title": "ポケモンカード", "jp_price": 280000, "kr_price": 380000, "gap_pct": 35.7, "volume_jp": 44, "risk": "high"},
+        {"card": "レックウザVMAX SA", "title": "ポケモンカード", "jp_price": 300000, "kr_price": 390000, "gap_pct": 30.0, "volume_jp": 38, "risk": "high"},
+        {"card": "ルフィ SP", "title": "ワンピースカード", "jp_price": 28000, "kr_price": 48000, "gap_pct": 71.4, "volume_jp": 521, "risk": "low"},
+        {"card": "ブラックノア SP", "title": "ワンピースカード", "jp_price": 15000, "kr_price": 24000, "gap_pct": 60.0, "volume_jp": 438, "risk": "low"},
+        {"card": "イオナ SAR", "title": "ポケモンカード", "jp_price": 52000, "kr_price": 72000, "gap_pct": 38.5, "volume_jp": 198, "risk": "medium"},
+        {"card": "イーブイヒーローズ BOX", "title": "ポケモンカード", "jp_price": 70000, "kr_price": 95000, "gap_pct": 35.7, "volume_jp": 156, "risk": "medium"},
+        {"card": "ピカチュウ プロモ", "title": "ポケモンカード", "jp_price": 12000, "kr_price": 22000, "gap_pct": 83.3, "volume_jp": 89, "risk": "low"},
+        {"card": "ブルーアイズ レリーフ", "title": "遊戯王", "jp_price": 35000, "kr_price": 42000, "gap_pct": 20.0, "volume_jp": 312, "risk": "low"},
     ]
     df = pd.DataFrame(data)
     df["profit_per_card"] = ((df["kr_price"] - df["jp_price"]) * 0.96 - 5000).astype(int)
